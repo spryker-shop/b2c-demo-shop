@@ -92,15 +92,9 @@ class SummaryStepTest extends Unit
         return Request::createFromGlobals();
     }
 
-    /**
-     * @return \PHPUnit\Framework\MockObject\MockObject|\SprykerShop\Yves\CheckoutPage\Dependency\Service\CheckoutPageToShipmentServiceInterface
-     */
     protected function createShipmentServiceMock(): CheckoutPageToShipmentServiceInterface
     {
-        return $this->getMockBuilder(CheckoutPageToShipmentServiceBridge::class)
-            ->setConstructorArgs([$this->tester->getShipmentService()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CheckoutPageToShipmentServiceBridge($this->tester->getShipmentService());
     }
 
     /**
