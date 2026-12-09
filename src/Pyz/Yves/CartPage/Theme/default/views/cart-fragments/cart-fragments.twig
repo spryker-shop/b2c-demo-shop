@@ -1,0 +1,12 @@
+<template data-out-of-band="navigation-top">
+    {% include organism('navigation-top-async') only %}
+</template>
+
+<template data-out-of-band="navigation-top-mobile">
+    {% include molecule('navigation-top-mobile') with {
+        data: {
+            isAjaxMode: true,
+            ajaxCartUrl: '/cart/async/mini-cart-view',
+        },
+    } only %}
+</template>

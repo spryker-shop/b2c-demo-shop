@@ -15,7 +15,7 @@
     {% set ajaxContentClass = config.jsName ~ '-content' %}
     {% set ajaxCartProvider = data.ajaxCartUrl ? config.jsName ~ '-provider' : null %}
 
-    <div {% if data.ajaxCartUrl %}class="{{ ajaxContentClass }}"{% endif %}>
+    <div {% if data.ajaxCartUrl %}class="{{ ajaxContentClass }}"{% endif %} data-out-of-band-target="navigation-top">
         {% block contentInner %}
             <ul class="grid grid--middle grid--right">
                  {% widget 'LinkToProductComparisonListWidget' %}

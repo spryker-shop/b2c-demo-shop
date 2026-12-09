@@ -16,10 +16,7 @@
 {% endblock %}
 
 {% block body %}
-    {% set submitterKey = data.ajaxTriggerAttribute ?: 'data-cart-form-submitter' %}
-    {% set submitterValue = data.ajaxTriggerAttribute ? 'change' : true %}
-
-    <form method="POST" action="{{ path(data.ajaxTriggerAttribute ? 'cart/async/update' : 'cart/update', {'sku': data.productItem.sku }) }}">
+    <form method="POST" action="{{ path('cart/async/update', {'sku': data.productItem.sku }) }}">
         <ul class="list">
             {% for attributeName, attributeOptions in data.productItemAttributes %}
                 {% set options = [] %}
@@ -34,7 +31,7 @@
                 {% endfor %}
 
                 <li class="list__item">
-                    <label class="{{ config.name }}__label">
+                    <div class="{{ config.name }}__label">
                         <strong class="{{ config.name }}__title">{{ ('product.attribute.' ~ attributeName) | trans }}:</strong>
                         {% include molecule('custom-select') with {
                             modifiers: ['hollow'],
@@ -45,10 +42,11 @@
                             attributes: {
                                 name: 'preselectedAttributes[' ~ attributeName ~ ']',
                                 'config-theme': 'small',
-                                (submitterKey): submitterValue,
+                                'data-cart-ajax-form-submitter': 'change',
+                                'aria-label': ('product.attribute.' ~ attributeName) | trans,
                             },
                         } only %}
-                    </label>
+                    </div>
                     <input name="selectedAttributes[{{ attributeName }}]" type="hidden" />
                 </li>
             {% endfor %}
