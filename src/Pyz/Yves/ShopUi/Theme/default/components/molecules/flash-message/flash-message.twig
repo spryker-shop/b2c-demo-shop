@@ -15,6 +15,10 @@
     icon: null
 } %}
 
+{% define attributes = {
+    persistent: false,
+} %}
+
 {% set modifiers = [data.action | default('info')] | merge(modifiers) %}
 
 {% set iconName = data.action is empty ? 'action-default' : 'action-' ~ data.action %}
@@ -30,7 +34,7 @@
             <div class="spacing-right spacing-right--big">
                 {{data.text | trans}}
             </div>
-            <span class="{{config.name}}__static-link">{{ 'message.submit_link' | trans }}</span>
+            <span class="{{config.name}}__static-link" role="button" tabindex="0">{{ 'message.submit_link' | trans }}</span>
         </div>
 
     </div>

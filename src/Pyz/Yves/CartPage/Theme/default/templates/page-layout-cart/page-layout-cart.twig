@@ -60,6 +60,31 @@
                                         attributes: data.attributes[cartItem.sku] | default([]),
                                         ajaxTriggerAttribute: ajaxTriggerAttribute,
                                     },
+                                    fragment: {
+                                        memo: [
+                                            {
+                                                sku: cartItem.sku,
+                                                groupKey: cartItem.groupKey,
+                                                quantity: cartItem.quantity,
+                                                maxQuantity: cartItem.maxQuantity,
+                                                name: cartItem.name,
+                                                url: cartItem.url,
+                                                image: cartItem.images | first,
+                                                unitPrice: cartItem.unitPrice,
+                                                originalPrice: cartItem.prices.ORIGINAL | default(null),
+                                                productOptions: cartItem.productOptions | map(option => [option.idProductOptionValue, option.groupName, option.value, option.unitPrice]),
+                                                productConfigurationInstance: cartItem.productConfigurationInstance,
+                                                bundledItems: cartItem.bundleItemIdentifier | default ? data.cart.items
+                                                    | filter(item => item.relatedBundleItemIdentifier and item.relatedBundleItemIdentifier in (data.cart.bundleItems | filter(bundleItem => bundleItem.sku == cartItem.sku) | map(bundleItem => bundleItem.bundleItemIdentifier)))
+                                                    | map(item => [item.sku, item.name, item.quantity]) : null,
+                                            },
+                                            data.cart.idQuote | default(null),
+                                            data.cart.priceMode | default(null),
+                                            data.cart.currency.code | default(null),
+                                            data.cart.amendmentOrderReference | default(null),
+                                            data.attributes[cartItem.sku] | default([]),
+                                        ],
+                                    },
                                 } only %}
                             {% endif %}
                         {% endfor %}
@@ -67,6 +92,16 @@
                     {% widget 'CartDiscountPromotionProductListWidget' args [data.cart, data.request] with {
                         data: {
                             ajaxTriggerAttribute: ajaxTriggerAttribute,
+                        },
+                        fragment: {
+                            memo: [
+                                data.cart.promotionItems | default([]),
+                                data.cart.idQuote | default(null),
+                                data.cart.priceMode | default(null),
+                                data.cart.currency.code | default(null),
+                                data.isQuoteEditable,
+                                data.request.query.all()['attributes'] | default(null),
+                            ],
                         },
                     } only %}
                     {% endwidget %}
@@ -82,7 +117,13 @@
                              {% widget 'CartCodeFormWidget' args [data.cart] with {
                                 data: {
                                     ajaxTriggerAttribute: ajaxTriggerAttribute,
-                                    redirectRoute: data.isCartActionsAsyncModeEnabled ? 'cart/async/view' : null,
+                                    redirectRoute: 'cart/async/view',
+                                },
+                                fragment: {
+                                    memo: [
+                                        data.cart.idQuote | default(null),
+                                        data.isQuoteEditable,
+                                    ],
                                 },
                             } only %}
                                 {% block body %}
@@ -112,9 +153,7 @@
 
     {% widget 'UpSellingProductsWidget' args [data.cart] only %}{% endwidget %}
 
-    {% if data.isCartActionsAsyncModeEnabled %}
-        {{ block('ajaxLoader') }}
-    {% endif %}
+    {{ block('ajaxLoader') }}
 {% endblock %}
 
 {% block footer %}

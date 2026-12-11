@@ -34,16 +34,6 @@ class CartController extends SprykerCartController
         return $this->redirect($request);
     }
 
-    /**
-     * @param string $sku
-     */
-    public function removeAction(Request $request, $sku): RedirectResponse // phpcs:ignore
-    {
-        parent::removeAction($request, $sku);
-
-        return $this->redirect($request);
-    }
-
     protected function redirect(Request $request): RedirectResponse
     {
         if ($request->headers->has(static::REQUEST_HEADER_REFERER)) {

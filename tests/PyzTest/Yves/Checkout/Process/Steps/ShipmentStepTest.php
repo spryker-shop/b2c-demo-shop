@@ -117,25 +117,17 @@ class ShipmentStepTest extends Unit
         return $calculationMock;
     }
 
-    /**
-     * @return \PHPUnit\Framework\MockObject\MockObject|\SprykerShop\Yves\CheckoutPage\Process\Steps\PostConditionCheckerInterface
-     */
     protected function createPostConditionChecker(): PostConditionCheckerInterface
     {
-        return $this->getMockBuilder(PostConditionChecker::class)
-            ->setConstructorArgs([$this->createShipmentServiceMock(), $this->createGiftCardItemsChecker()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new PostConditionChecker(
+            $this->createShipmentServiceMock(),
+            $this->createGiftCardItemsChecker(),
+        );
     }
 
-    /**
-     * @return \PHPUnit\Framework\MockObject\MockObject|\SprykerShop\Yves\CheckoutPage\GiftCard\GiftCardItemsCheckerInterface
-     */
     protected function createGiftCardItemsChecker(): GiftCardItemsCheckerInterface
     {
-        return $this->getMockBuilder(GiftCardItemsChecker::class)
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new GiftCardItemsChecker();
     }
 
     /**
@@ -146,15 +138,9 @@ class ShipmentStepTest extends Unit
         return $this->getMockBuilder(StepHandlerPluginInterface::class)->getMock();
     }
 
-    /**
-     * @return \PHPUnit\Framework\MockObject\MockObject|\SprykerShop\Yves\CheckoutPage\Dependency\Service\CheckoutPageToShipmentServiceInterface
-     */
     protected function createShipmentServiceMock(): CheckoutPageToShipmentServiceInterface
     {
-        return $this->getMockBuilder(CheckoutPageToShipmentServiceBridge::class)
-            ->setConstructorArgs([$this->tester->getShipmentService()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CheckoutPageToShipmentServiceBridge($this->tester->getShipmentService());
     }
 
     /**
