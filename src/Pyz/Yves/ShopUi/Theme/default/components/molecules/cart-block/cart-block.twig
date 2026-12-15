@@ -1,7 +1,8 @@
 {% extends model('component') %}
 
 {% define config = {
-    name: 'cart-block'
+    name: 'cart-block',
+    tag: 'cart-block',
 } %}
 
 {% define data = {
@@ -32,6 +33,7 @@
                     modifiers: ['mini-cart', 'readonly'],
                     data: {
                         productItem: item,
+                        ajaxTriggerAttribute: 'data-mini-cart-remove',
                     },
                 } only %}
                     {% import _self as component %}

@@ -4,8 +4,8 @@ import {
     EVENT_SHOW_OVERLAY,
     OverlayEventDetail,
 } from 'ShopUi/components/molecules/main-overlay/main-overlay';
-import debounce from 'lodash-es/debounce';
-import throttle from 'lodash-es/throttle';
+import { debounce } from 'ShopUi/utils/timing/debounce';
+import { throttle } from 'ShopUi/utils/timing/throttle';
 
 export default class SuggestSearch extends SuggestSearchCore {
     protected wrapper: HTMLElement;
