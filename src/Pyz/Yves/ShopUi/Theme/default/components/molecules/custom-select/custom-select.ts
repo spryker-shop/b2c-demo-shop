@@ -5,6 +5,7 @@ import 'select2/dist/js/select2.full';
 export default class CustomSelect extends Component {
     protected select: HTMLSelectElement;
     protected $select: $;
+    protected isInited = false;
 
     protected init(): void {
         this.select = <HTMLSelectElement>this.getElementsByClassName(`${this.jsName}`)[0];
@@ -16,6 +17,36 @@ export default class CustomSelect extends Component {
             this.initSelect();
             this.removeAttributeTitle();
         }
+
+        this.observeSelectMarkup();
+    }
+
+    protected observeSelectMarkup(): void {
+        new MutationObserver(() => this.restoreSelectMarkup()).observe(this, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class'],
+        });
+    }
+
+    protected restoreSelectMarkup(): void {
+        if (!this.isConnected || !this.isInited || this.hasSelectMarkup()) {
+            return;
+        }
+
+        Array.from(this.getElementsByClassName('select2-container')).forEach((container: Element) =>
+            container.remove(),
+        );
+        this.initSelect();
+        this.removeAttributeTitle();
+    }
+
+    protected hasSelectMarkup(): boolean {
+        return (
+            this.select.classList.contains('select2-hidden-accessible') &&
+            this.getElementsByClassName('select2-container').length > 0
+        );
     }
 
     protected mapEvents(): void {
@@ -34,6 +65,7 @@ export default class CustomSelect extends Component {
     }
 
     initSelect(): void {
+        this.isInited = true;
         this.$select.select2({
             minimumResultsForSearch: Infinity,
             width: this.configWidth,

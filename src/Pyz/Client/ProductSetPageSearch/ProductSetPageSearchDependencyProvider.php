@@ -9,7 +9,7 @@ declare(strict_types = 1);
 
 namespace Pyz\Client\ProductSetPageSearch;
 
-use Spryker\Client\ProductSetPageSearch\Plugin\Elasticsearch\ResultFormatter\ProductSetPageSearchListResultFormatterPlugin;
+use Spryker\Client\ProductSetPageSearch\Plugin\SearchElasticsearch\ResultFormatter\ProductSetPageSearchListResultFormatterPlugin;
 use Spryker\Client\ProductSetPageSearch\ProductSetPageSearchDependencyProvider as SprykerProductSetPageSearchDependencyProvider;
 use Spryker\Client\SearchElasticsearch\Plugin\QueryExpander\LocalizedQueryExpanderPlugin;
 

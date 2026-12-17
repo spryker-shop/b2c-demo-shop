@@ -5,7 +5,6 @@ export default class QuantityCounter extends Component {
     protected quantityInput: HTMLInputElement;
     protected decrButton: HTMLButtonElement;
     protected incrButton: HTMLButtonElement;
-    protected value: number;
     protected duration = 1000;
     protected timeout = 0;
     protected formattedNumberInput: FormattedNumberInput;
@@ -17,10 +16,8 @@ export default class QuantityCounter extends Component {
         this.formattedNumberInput = <FormattedNumberInput>(
             this.getElementsByClassName(`${this.jsName}__formatted-input`)[0]
         );
-        this.value = this.getValue;
 
         this.mapEvents();
-        this.setMaxQuantityToInfinity();
     }
 
     protected mapEvents(): void {
@@ -64,7 +61,7 @@ export default class QuantityCounter extends Component {
     protected delayToSubmit(triggerInput = false): void {
         clearTimeout(this.timeout);
         this.timeout = window.setTimeout(() => {
-            if (this.value === this.getValue) {
+            if (this.renderedValue === this.getValue) {
                 return;
             }
 
@@ -86,14 +83,8 @@ export default class QuantityCounter extends Component {
         }
     }
 
-    protected setMaxQuantityToInfinity(): void {
-        if (!this.maxQuantity) {
-            this.quantityInput.setAttribute('data-max-quantity', 'Infinity');
-        }
-    }
-
     protected get maxQuantity(): number {
-        return +this.quantityInput.getAttribute('data-max-quantity');
+        return Number(this.quantityInput.getAttribute('data-max-quantity')) || Infinity;
     }
 
     protected get minQuantity(): number {
@@ -110,6 +101,10 @@ export default class QuantityCounter extends Component {
 
     protected get getValue(): number {
         return this.formattedNumberInput.unformattedValue;
+    }
+
+    protected get renderedValue(): number {
+        return Number(this.quantityInput.defaultValue);
     }
 
     protected get isAjaxMode(): boolean {
